@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NXT Destiny — Internship Application</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            nxt: {
+              orange: '#F04B14',
+              orangeHover: '#D9400D',
+              neon: '#FF521B',
+              cream: '#FBF2E9',
+              blush: '#E8B8AA',
+              rose: '#C98F83',
+              taupe: '#A58F83',
+              taupeDark: '#7A665B',
+              charcoal: '#302923',
+              white: '#FFFDFC',
+            },
+          },
+          boxShadow: {
+            glass: '0 16px 48px -12px rgba(48, 41, 35, 0.07), 0 4px 16px -4px rgba(201, 143, 131, 0.12)',
+            'glass-sm': '0 6px 20px -6px rgba(48, 41, 35, 0.06), 0 2px 8px -2px rgba(201, 143, 131, 0.10)',
+            'orange-glow': '0 12px 28px -6px rgba(240, 75, 20, 0.38)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base page styling and smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FBF2E9;
+      color: #302923;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, label, button, nav {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2 {
+      letter-spacing: -0.025em;
+    }
+
+    /* Refined glassmorphism surface tokens */
+    .glass-panel {
+      background: rgba(255, 253, 252, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(201, 143, 131, 0.30);
+      box-shadow: 0 16px 48px -12px rgba(48, 41, 35, 0.07), 0 4px 16px -4px rgba(201, 143, 131, 0.12);
+    }
+
+    .glass-header {
+      background: rgba(255, 253, 252, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201, 143, 131, 0.28);
+    }
+
+    .glass-footer {
+      background: rgba(255, 253, 252, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(201, 143, 131, 0.24);
+    }
+
+    .glass-input {
+      background: rgba(255, 253, 252, 0.88);
+      border: 1px solid rgba(201, 143, 131, 0.45);
+      color: #302923;
+      font-size: 15.5px;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .glass-input:hover {
+      border-color: rgba(201, 143, 131, 0.80);
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: #FFFDFC;
+      border-color: #F04B14;
+      box-shadow: 0 0 0 3px rgba(240, 75, 20, 0.18);
+    }
+
+    .glass-input[aria-invalid="true"] {
+      border-color: #F04B14;
+      background: rgba(255, 253, 252, 0.98);
+      box-shadow: 0 0 0 3px rgba(240, 75, 20, 0.12);
+    }
+
+    /* Accessible keyboard focus-visible outline */
+    *:focus-visible {
+      outline: 2px solid #F04B14;
+      outline-offset: 2px;
+    }
+
+    /* Layer 1: Stacked Neon Dotted Map Texture (z-index: 1) */
+    .neon-map-bloom {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+      filter: blur(7px) saturate(2.4) brightness(1.08);
+      opacity: 0.24;
+    }
+
+    .neon-map-crisp {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+      filter: saturate(1.8) brightness(1.06);
+      opacity: 0.20;
+    }
+
+    /* Layer 2: Neon Dotted Lines & Minimal Doodles SVG (z-index: 2) */
+    .neon-doodles-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.22;
+    }
+
+    /* Ambient warm blurred gradient orbs (z-index: 0) */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(88px);
+      opacity: 0.48;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(18px, -14px, 0) scale(1.04);
+      }
+    }
+
+    .orb-animate {
+      animation: floatSlow 18s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb-animate {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Smooth view transitions */
+    .view-section {
+      animation: fadeSlideIn 0.35s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Drag-and-drop active highlight */
+    .dropzone-active {
+      border-color: #F04B14 !important;
+      background: rgba(240, 75, 20, 0.06) !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-nxt-orange/20 selection:text-nxt-charcoal">
+  <!-- Base Layer (z-index: 0): Decorative Warm Ambient Background Orbs -->
+  <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div
+      class="ambient-orb orb-animate w-72 h-72 sm:w-96 sm:h-96 -top-20 -left-16"
+      style="background: radial-gradient(circle, #E8B8AA 0%, rgba(232, 184, 170, 0) 70%);"
+    ></div>
+    <div
+      class="ambient-orb orb-animate w-80 h-80 sm:w-[28rem] sm:h-[28rem] top-1/3 -right-24"
+      style="background: radial-gradient(circle, rgba(255, 82, 27, 0.28) 0%, rgba(201, 143, 131, 0) 70%); animation-delay: -6s;"
+    ></div>
+    <div
+      class="ambient-orb orb-animate w-72 h-72 sm:w-[26rem] sm:h-[26rem] -bottom-24 left-1/4"
+      style="background: radial-gradient(circle, #E8B8AA 0%, rgba(232, 184, 170, 0) 70%); animation-delay: -11s;"
+    ></div>
+  </div>
+
+  <!-- Layer 1 (z-index: 1): Stacked Neon Dotted Map Texture -->
+  <img src="NXTD_BG_LAYER_2.png" alt="" aria-hidden="true" class="neon-map-bloom" onerror="this.style.display='none'" />
+  <img src="NXTD_BG_LAYER_2.png" alt="" aria-hidden="true" class="neon-map-crisp" onerror="this.style.display='none'" />
+
+  <!-- Layer 2 (z-index: 2): Neon Dotted Lines & Minimal Editorial Doodles -->
+  <svg
+    aria-hidden="true"
+    class="neon-doodles-layer"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <g filter="url(#neon-glow)" stroke="#FF4D12" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Sweeping Curved Dotted Trajectory Lines -->
+      <path d="M -40 190 C 220 70, 490 110, 740 240 S 1220 310, 1490 150" stroke-width="1.8" stroke-dasharray="3 9" />
+      <path d="M -30 740 C 260 640, 480 820, 810 690 S 1240 540, 1480 710" stroke-width="1.6" stroke-dasharray="1 7" />
+      <path d="M 110 -20 C 170 260, 60 520, 210 880" stroke-width="1.4" stroke-dasharray="3 9" opacity="0.75" />
+      <path d="M 1330 40 C 1230 310, 1380 570, 1260 920" stroke-width="1.4" stroke-dasharray="1 7" opacity="0.75" />
+
+      <!-- Dotted Orbital Rings -->
+      <circle cx="155" cy="235" r="46" stroke-width="1.5" stroke-dasharray="2 7" />
+      <circle cx="155" cy="235" r="24" stroke-width="1.2" opacity="0.65" />
+      <circle cx="1295" cy="675" r="54" stroke-width="1.5" stroke-dasharray="3 8" />
+      <circle cx="1295" cy="675" r="14" stroke-width="1.4" />
+
+      <!-- Small 4-Point Spark / Star Outlines -->
+      <path d="M 270 110 Q 270 126 286 126 Q 270 126 270 142 Q 270 126 254 126 Q 270 126 270 110 Z" stroke-width="1.5" />
+      <path d="M 1185 165 Q 1185 178 1198 178 Q 1185 178 1185 191 Q 1185 178 1172 178 Q 1185 178 1185 165 Z" stroke-width="1.5" />
+      <path d="M 122 670 Q 122 681 133 681 Q 122 681 122 692 Q 122 681 111 681 Q 122 681 122 670 Z" stroke-width="1.4" />
+
+      <!-- Delicate Hand-Drawn Curved Arrow Flourishes -->
+      <path d="M 1235 285 C 1275 260, 1315 275, 1328 312" stroke-width="1.6" />
+      <path d="M 1317 306 L 1329 314 L 1334 300" stroke-width="1.6" />
+
+      <path d="M 185 540 C 145 565, 118 545, 112 508" stroke-width="1.6" />
+      <path d="M 105 519 L 112 506 L 122 516" stroke-width="1.6" />
+
+      <!-- Minimal Looped Ribbon / Squiggle Accents -->
+      <path d="M 1050 92 C 1072 68, 1094 108, 1074 114 C 1054 120, 1088 78, 1118 96" stroke-width="1.6" />
+      <path d="M 295 790 C 318 768, 338 808, 320 814 C 302 820, 332 778, 362 796" stroke-width="1.6" />
+
+      <!-- Small Concentric Node Circles -->
+      <circle cx="88" cy="395" r="8" stroke-width="1.5" />
+      <circle cx="88" cy="395" r="2.5" fill="#FF4D12" />
+      <circle cx="1358" cy="465" r="9" stroke-width="1.5" />
+      <circle cx="1358" cy="465" r="2.5" fill="#FF4D12" />
+
+      <!-- Tiny Coordinate Crosshairs / Plus Markers -->
+      <path d="M 415 88 V 104 M 407 96 H 423" stroke-width="1.5" />
+      <path d="M 1020 792 V 808 M 1012 800 H 1028" stroke-width="1.5" />
+      <path d="M 1385 112 V 126 M 1378 119 H 1392" stroke-width="1.4" />
+      <path d="M 64 818 V 832 M 57 825 H 71" stroke-width="1.4" />
+    </g>
+  </svg>
+
+  <!-- Sticky Glass Header (z-40) -->
+  <header class="sticky top-0 z-40 glass-header">
+    <nav class="max-w-5xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-4" aria-label="Main navigation">
+      <!-- Unframed Brand Logo Button -->
+      <button
+        type="button"
+        id="headerBrandBtn"
+        class="inline-flex items-center focus:outline-none rounded-lg transition-opacity hover:opacity-90"
+        aria-label="NXT Destiny Home"
+      >
+        <img
+          id="headerLogoImg"
+          src="NXT-D.jpg"
+          alt="NXT Destiny Logo"
+          class="h-14 sm:h-16 w-auto object-contain mix-blend-multiply"
+          onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');"
+        />
+        <!-- Unframed Inline SVG Fallback matching NXT-D.jpg -->
+        <svg
+          id="headerLogoFallback"
+          class="hidden h-12 sm:h-14 w-auto"
+          viewBox="0 0 220 144"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="NXT Destiny Logo"
+        >
+          <!-- Geometric Interlocking ND Monogram -->
+          <path d="M 44 6 H 63 L 108 76 V 92 H 100 L 59 28 V 92 H 44 Z" fill="#F04B14" />
+          <path d="M 93 6 H 133 A 43 43 0 0 1 133 92 H 116 V 77 H 133 A 28 28 0 0 0 133 21 H 108 V 62 L 93 39 Z" fill="#F04B14" />
+          <!-- NXT DESTINY Wordmark -->
+          <text
+            x="110"
+            y="123"
+            text-anchor="middle"
+            font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+            font-weight="800"
+            font-size="20.5"
+            letter-spacing="3.2"
+          >
+            <tspan fill="#F04B14">NXT</tspan><tspan fill="#302923"> DESTINY</tspan>
+          </text>
+          <!-- Subtle Brand Underline -->
+          <rect x="74" y="135" width="72" height="2.6" rx="1.3" fill="#F04B14" />
+        </svg>
+      </button>
+
+      <!-- Contextual Header Actions -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          id="headerApplyBtn"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-nxt-orange text-nxt-white hover:bg-nxt-orangeHover shadow-orange-glow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+        >
+          <span>Apply Now</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="headerBackBtn"
+          class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-nxt-white/90 text-nxt-charcoal border border-nxt-rose/40 hover:bg-nxt-white hover:border-nxt-rose transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Back to Overview</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container (z-10) -->
+  <main class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 py-16 sm:py-24">
+    <!-- ========================================================= -->
+    <!-- VIEW 1: WELCOME PAGE                                      -->
+    <!-- ========================================================= -->
+    <section
+      id="welcomeView"
+      class="view-section space-y-14"
+      aria-labelledby="welcomeHeading"
+    >
+      <!-- Hero Glass Panel -->
+      <div class="glass-panel rounded-3xl p-10 sm:p-14 md:p-16 text-center">
+        <div class="max-w-2xl mx-auto flex flex-col items-center">
+          <h1
+            id="welcomeHeading"
+            tabindex="-1"
+            class="text-3xl sm:text-5xl font-extrabold text-nxt-charcoal leading-[1.15] mb-8 focus:outline-none"
+          >
+            Internships at <span class="text-nxt-orange">NXT Destiny</span>
+          </h1>
+
+          <!-- Spacious, Grounded Introduction -->
+          <div class="space-y-5 text-base sm:text-lg font-normal text-nxt-charcoal/85 leading-[1.8] mb-10">
+            <p>
+              NXT Destiny welcomes students and early-career builders to apply for hands-on internship roles across engineering, AI/ML, product design, data, and operations.
+            </p>
+            <p>
+              Submit your background, relevant skills, and availability through the application form below. Our team reviews every submission carefully and reaches out to shortlisted candidates by email.
+            </p>
+          </div>
+
+          <!-- Prominent Primary CTA Button -->
+          <div class="flex items-center justify-center w-full sm:w-auto pt-2">
+            <button
+              type="button"
+              id="welcomeApplyBtn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full text-base sm:text-lg font-bold bg-nxt-orange text-nxt-white hover:bg-nxt-orangeHover shadow-orange-glow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <span>Click here to apply</span>
+              <span class="w-7 h-7 rounded-full bg-nxt-white/20 flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Application Process Grid -->
+      <div class="space-y-6">
+        <div class="px-1">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-nxt-charcoal">
+            Application Process
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Step 1 -->
+          <article class="glass-panel rounded-3xl p-8 sm:p-9 flex flex-col items-start">
+            <div class="w-12 h-12 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange mb-6">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-nxt-charcoal mb-3">
+              Complete the Application
+            </h3>
+            <p class="text-sm sm:text-[15px] text-nxt-charcoal/80 leading-[1.75]">
+              Share your background, skills, availability, and role of interest.
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="glass-panel rounded-3xl p-8 sm:p-9 flex flex-col items-start">
+            <div class="w-12 h-12 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange mb-6">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-nxt-charcoal mb-3">
+              Attach Your Resume
+            </h3>
+            <p class="text-sm sm:text-[15px] text-nxt-charcoal/80 leading-[1.75]">
+              Upload a PDF or Word document highlighting your work and projects.
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="glass-panel rounded-3xl p-8 sm:p-9 flex flex-col items-start">
+            <div class="w-12 h-12 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange mb-6">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-nxt-charcoal mb-3">
+              Email Updates
+            </h3>
+            <p class="text-sm sm:text-[15px] text-nxt-charcoal/80 leading-[1.75]">
+              Applications are reviewed by our team and updates are sent to your registered email.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: APPLICATION FORM                                  -->
+    <!-- ========================================================= -->
+    <section
+      id="formView"
+      class="view-section hidden max-w-4xl mx-auto space-y-10"
+      aria-labelledby="formHeading"
+    >
+      <!-- Form Top Header Bar -->
+      <div class="glass-panel rounded-3xl p-8 sm:p-10 md:p-12">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <button
+            type="button"
+            id="backToWelcomeBtn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold bg-nxt-white/90 text-nxt-charcoal border border-nxt-rose/40 hover:bg-nxt-white hover:border-nxt-rose transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            Back to Home
+          </button>
+
+          <span class="text-xs font-semibold text-nxt-taupeDark">
+            Fields marked with <span class="text-nxt-orange" aria-hidden="true">*</span> are required
+          </span>
+        </div>
+
+        <h1
+          id="formHeading"
+          tabindex="-1"
+          class="text-3xl sm:text-4xl font-extrabold text-nxt-charcoal leading-tight focus:outline-none"
+        >
+          Internship Application
+        </h1>
+        <p class="mt-3 text-base text-nxt-charcoal/80 leading-[1.75] max-w-2xl">
+          Complete the form below to apply for an internship at NXT Destiny. Please ensure your contact details and resume are up to date.
+        </p>
+      </div>
+
+      <!-- Accessible Form Error Summary Banner (Hidden unless needed) -->
+      <div
+        id="formErrorBanner"
+        role="alert"
+        aria-live="assertive"
+        class="hidden rounded-2xl bg-nxt-orange/10 border border-nxt-orange/40 p-5 text-sm text-nxt-charcoal flex items-start gap-3.5"
+      >
+        <div class="w-6 h-6 rounded-full bg-nxt-orange text-nxt-white flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-bold text-nxt-charcoal">Please review the highlighted fields</p>
+          <p id="formErrorBannerText" class="text-nxt-charcoal/85 mt-1 leading-relaxed">
+            Some required information is missing or needs attention before you can submit.
+          </p>
+        </div>
+      </div>
+
+      <!-- Application Form -->
+      <form id="internshipForm" novalidate class="space-y-10">
+        <!-- SECTION 1: Personal Information -->
+        <div class="glass-panel rounded-3xl p-8 sm:p-10 md:p-12 space-y-8">
+          <div class="flex items-center gap-4 pb-6 border-b border-nxt-rose/25">
+            <div class="w-11 h-11 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange font-display font-extrabold text-sm shrink-0">
+              1
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-nxt-charcoal">Personal Information</h2>
+              <p class="text-sm text-nxt-taupeDark mt-0.5">How our team can contact you regarding your application</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-7">
+            <!-- Full Name -->
+            <div class="sm:col-span-2">
+              <label for="fullName" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Full name <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="fullNameError"
+                placeholder="e.g., Maya Patel"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="fullNameError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Email Address -->
+            <div>
+              <label for="email" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Email address <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="emailError"
+                placeholder="you@example.com"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="emailError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label for="phone" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Phone number <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                required
+                aria-required="true"
+                aria-describedby="phoneError"
+                placeholder="e.g., +1 (555) 234-5678"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="phoneError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- City and Country -->
+            <div class="sm:col-span-2">
+              <label for="cityCountry" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                City and country <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="cityCountry"
+                name="cityCountry"
+                required
+                aria-required="true"
+                aria-describedby="cityCountryError"
+                placeholder="e.g., Austin, United States"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="cityCountryError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Education -->
+        <div class="glass-panel rounded-3xl p-8 sm:p-10 md:p-12 space-y-8">
+          <div class="flex items-center gap-4 pb-6 border-b border-nxt-rose/25">
+            <div class="w-11 h-11 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange font-display font-extrabold text-sm shrink-0">
+              2
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-nxt-charcoal">Education</h2>
+              <p class="text-sm text-nxt-taupeDark mt-0.5">Your current or most recent academic background</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-7">
+            <!-- Current Education Level -->
+            <div>
+              <label for="educationLevel" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Current education level <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="educationLevel"
+                name="educationLevel"
+                required
+                aria-required="true"
+                aria-describedby="educationLevelError"
+                class="glass-input w-full rounded-xl px-4 py-3.5 font-medium"
+              >
+                <option value="">Select education level</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Postgraduate / Master's">Postgraduate / Master's</option>
+                <option value="Diploma / Vocational">Diploma / Vocational</option>
+                <option value="Recent Graduate">Recent Graduate</option>
+                <option value="Other">Other</option>
+              </select>
+              <p id="educationLevelError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- School, College, or University -->
+            <div>
+              <label for="institution" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                School, college, or university <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="institution"
+                name="institution"
+                required
+                aria-required="true"
+                aria-describedby="institutionError"
+                placeholder="e.g., University of Texas at Austin"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="institutionError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Field of Study / Major -->
+            <div>
+              <label for="fieldOfStudy" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Field of study / Major <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="fieldOfStudy"
+                name="fieldOfStudy"
+                required
+                aria-required="true"
+                aria-describedby="fieldOfStudyError"
+                placeholder="e.g., Computer Science, Interaction Design"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="fieldOfStudyError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Expected Graduation Date -->
+            <div>
+              <label for="graduationDate" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Expected graduation date <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="month"
+                id="graduationDate"
+                name="graduationDate"
+                required
+                aria-required="true"
+                aria-describedby="graduationDateError"
+                class="glass-input w-full rounded-xl px-4 py-3.5"
+              />
+              <p id="graduationDateError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Role & Background -->
+        <div class="glass-panel rounded-3xl p-8 sm:p-10 md:p-12 space-y-8">
+          <div class="flex items-center gap-4 pb-6 border-b border-nxt-rose/25">
+            <div class="w-11 h-11 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange font-display font-extrabold text-sm shrink-0">
+              3
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-nxt-charcoal">Role &amp; Background</h2>
+              <p class="text-sm text-nxt-taupeDark mt-0.5">Your area of interest, relevant skills, and supporting work</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-7">
+            <!-- Internship Area / Role of Interest -->
+            <div class="sm:col-span-2">
+              <label for="role" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Internship area or role of interest <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="role"
+                name="role"
+                required
+                aria-required="true"
+                aria-describedby="roleError"
+                class="glass-input w-full rounded-xl px-4 py-3.5 font-medium"
+              >
+                <option value="">Select an internship area</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="Frontend / Web Development">Frontend / Web Development</option>
+                <option value="AI / Machine Learning">AI / Machine Learning</option>
+                <option value="AI Data Curator">AI Data Curator</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Data & Research">Data &amp; Research</option>
+                <option value="Other">Other</option>
+              </select>
+              <p id="roleError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Custom Role Input (shown & required when "Other" is selected) -->
+            <div id="otherRoleContainer" class="hidden sm:col-span-2">
+              <label for="otherRole" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Specify your role of interest <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="otherRole"
+                name="otherRole"
+                aria-describedby="otherRoleError"
+                placeholder="e.g., QA Engineering, Technical Research, DevOps"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="otherRoleError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Relevant Skills -->
+            <div class="sm:col-span-2">
+              <label for="skills" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Relevant skills <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="skills"
+                name="skills"
+                rows="3"
+                required
+                aria-required="true"
+                aria-describedby="skillsHelper skillsError"
+                placeholder="e.g., JavaScript, React, Python, Figma, SQL, Technical Writing"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe resize-y"
+              ></textarea>
+              <p id="skillsHelper" class="mt-2 text-xs font-medium text-nxt-taupeDark">
+                List tools, languages, frameworks, or areas you are comfortable working with.
+              </p>
+              <p id="skillsError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Previous Experience or Projects -->
+            <div class="sm:col-span-2">
+              <label for="experience" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Previous experience or projects <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="experience"
+                name="experience"
+                rows="4"
+                required
+                aria-required="true"
+                aria-describedby="experienceError"
+                placeholder="Briefly describe relevant coursework, personal projects, or prior work experience."
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe resize-y"
+              ></textarea>
+              <p id="experienceError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Portfolio, LinkedIn, or GitHub Links (Optional) -->
+            <div class="sm:col-span-2">
+              <label for="portfolioUrl" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Portfolio, LinkedIn, or GitHub links <span class="text-xs font-medium text-nxt-taupeDark">(Optional)</span>
+              </label>
+              <input
+                type="url"
+                id="portfolioUrl"
+                name="portfolioUrl"
+                aria-describedby="portfolioUrlHelper portfolioUrlError"
+                placeholder="https://linkedin.com/in/yourname or https://github.com/yourname"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="portfolioUrlHelper" class="mt-2 text-xs font-medium text-nxt-taupeDark">
+                Include https:// if providing a link.
+              </p>
+              <p id="portfolioUrlError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: Availability, Motivation & Resume -->
+        <div class="glass-panel rounded-3xl p-8 sm:p-10 md:p-12 space-y-8">
+          <div class="flex items-center gap-4 pb-6 border-b border-nxt-rose/25">
+            <div class="w-11 h-11 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange font-display font-extrabold text-sm shrink-0">
+              4
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-nxt-charcoal">Availability, Motivation &amp; Resume</h2>
+              <p class="text-sm text-nxt-taupeDark mt-0.5">Your schedule, interest in NXT Destiny, and resume file</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-7">
+            <!-- Availability -->
+            <div>
+              <label for="availability" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Earliest availability / start date <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="availability"
+                name="availability"
+                required
+                aria-required="true"
+                aria-describedby="availabilityError"
+                placeholder="e.g., Immediate, or May 2027"
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe"
+              />
+              <p id="availabilityError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Preferred Internship Duration -->
+            <div>
+              <label for="duration" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Preferred internship duration <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="duration"
+                name="duration"
+                required
+                aria-required="true"
+                aria-describedby="durationError"
+                class="glass-input w-full rounded-xl px-4 py-3.5 font-medium"
+              >
+                <option value="">Select preferred duration</option>
+                <option value="1–2 Months">1–2 Months</option>
+                <option value="3 Months">3 Months</option>
+                <option value="4–6 Months">4–6 Months</option>
+                <option value="6+ Months">6+ Months</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+              <p id="durationError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Why NXT Destiny -->
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <label for="motivation" class="block text-sm font-bold text-nxt-charcoal">
+                  Why do you want to intern at NXT Destiny? <span class="text-nxt-orange" aria-hidden="true">*</span>
+                </label>
+                <span id="motivationCount" class="text-xs font-semibold text-nxt-taupeDark" aria-live="polite">
+                  0 / 1000 characters
+                </span>
+              </div>
+              <textarea
+                id="motivation"
+                name="motivation"
+                rows="5"
+                maxlength="1000"
+                required
+                aria-required="true"
+                aria-describedby="motivationError"
+                placeholder="Briefly explain why you are applying to NXT Destiny and what you hope to contribute."
+                class="glass-input w-full rounded-xl px-4 py-3.5 placeholder:text-nxt-taupe resize-y"
+              ></textarea>
+              <p id="motivationError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+
+            <!-- Resume Upload -->
+            <div class="sm:col-span-2 pt-2">
+              <label for="resumeInput" class="block text-sm font-bold text-nxt-charcoal mb-2.5">
+                Resume upload <span class="text-nxt-orange" aria-hidden="true">*</span>
+              </label>
+              <!-- Hidden Native File Input -->
+              <input
+                type="file"
+                id="resumeInput"
+                name="resume"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                class="sr-only"
+                aria-required="true"
+                aria-describedby="resumeError"
+              />
+
+              <!-- Interactive Glass Dropzone -->
+              <div
+                id="resumeDropzone"
+                role="button"
+                tabindex="0"
+                aria-label="Upload your resume. Click or press Enter to browse files, or drag and drop a PDF, DOC, or DOCX file up to 5 megabytes."
+                class="rounded-2xl border-2 border-dashed border-nxt-rose/50 bg-nxt-white/75 hover:bg-nxt-white/95 hover:border-nxt-orange/70 transition-all p-8 sm:p-10 text-center cursor-pointer"
+              >
+                <div class="w-12 h-12 rounded-full bg-nxt-orange/10 border border-nxt-orange/25 flex items-center justify-center text-nxt-orange mx-auto mb-4">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                  </svg>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-nxt-charcoal">
+                  Drag &amp; drop your resume here, or <span class="text-nxt-orange underline underline-offset-2">browse files</span>
+                </p>
+                <p class="mt-2 text-xs font-medium text-nxt-taupeDark">
+                  PDF, DOC, or DOCX &middot; Maximum file size 4 MB
+                </p>
+              </div>
+
+              <!-- Selected File Preview Card -->
+              <div
+                id="resumePreview"
+                class="hidden mt-4 rounded-2xl bg-nxt-white/90 border border-nxt-rose/40 p-4 flex items-center justify-between gap-3"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-nxt-orange/10 text-nxt-orange flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p id="resumeFileName" class="text-sm font-bold text-nxt-charcoal truncate"></p>
+                    <p id="resumeFileSize" class="text-xs font-medium text-nxt-taupeDark mt-0.5"></p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="removeResumeBtn"
+                  class="px-4 py-2 rounded-full text-xs font-bold bg-nxt-cream text-nxt-charcoal border border-nxt-rose/40 hover:bg-nxt-blush/35 transition-colors shrink-0"
+                >
+                  Remove
+                </button>
+              </div>
+
+              <p id="resumeError" class="hidden mt-2 text-xs font-semibold text-nxt-orange" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Submit Footer -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-5 pt-2">
+          <p class="text-sm font-medium text-nxt-taupeDark text-center sm:text-left">
+            Please verify your details before submitting.
+          </p>
+          <button
+            type="submit"
+            id="submitApplicationBtn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full text-base font-bold bg-nxt-orange text-nxt-white hover:bg-nxt-orangeHover shadow-orange-glow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>Submit Application</span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: CONFIRMATION SCREEN                               -->
+    <!-- ========================================================= -->
+    <section
+      id="confirmationView"
+      class="view-section hidden max-w-2xl mx-auto"
+      aria-labelledby="confirmationHeading"
+    >
+      <div class="glass-panel rounded-3xl p-10 sm:p-16 text-center flex flex-col items-center">
+        <!-- Circular Rounded Checkmark Icon -->
+        <div class="w-16 h-16 rounded-full bg-nxt-orange/10 border-2 border-nxt-orange/30 flex items-center justify-center text-nxt-orange mb-8">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+
+        <h1
+          id="confirmationHeading"
+          tabindex="-1"
+          class="text-3xl sm:text-4xl font-extrabold text-nxt-charcoal mb-5 focus:outline-none"
+        >
+          Application Submitted
+        </h1>
+
+        <!-- Exact Required Confirmation Message -->
+        <p class="text-base sm:text-lg font-normal text-nxt-charcoal/85 leading-[1.8] max-w-xl mb-10">
+          Thank you for applying to NXT Destiny! We’ve received your application. Please keep an eye on the email address you registered with for updates.
+        </p>
+
+        <!-- Compact Glass Summary Box -->
+        <div class="w-full rounded-2xl bg-nxt-white/85 border border-nxt-rose/30 p-6 mb-10 text-left grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-nxt-taupeDark">Applicant Name</p>
+            <p id="confirmName" class="text-sm font-bold text-nxt-charcoal mt-1.5 break-words"></p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-nxt-taupeDark">Registered Email</p>
+            <p id="confirmEmail" class="text-sm font-bold text-nxt-charcoal mt-1.5 break-all"></p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-nxt-taupeDark">Role of Interest</p>
+            <p id="confirmRole" class="text-sm font-bold text-nxt-charcoal mt-1.5 break-words"></p>
+          </div>
+        </div>
+
+        <!-- Secondary Return Button -->
+        <button
+          type="button"
+          id="confirmBackHomeBtn"
+          class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-bold bg-nxt-white text-nxt-charcoal border border-nxt-rose/45 hover:bg-nxt-cream hover:border-nxt-rose transition-colors shadow-glass-sm"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          Return to Home
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Frosted Footer -->
+  <footer class="relative z-10 glass-footer mt-10">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="inline-flex items-center">
+        <img
+          id="footerLogoImg"
+          src="NXT-D.jpg"
+          alt="NXT Destiny"
+          class="h-12 sm:h-14 w-auto object-contain mix-blend-multiply"
+          onerror="this.classList.add('hidden'); document.getElementById('footerLogoFallback').classList.remove('hidden');"
+        />
+        <!-- Unframed Inline SVG Fallback matching NXT-D.jpg -->
+        <svg
+          id="footerLogoFallback"
+          class="hidden h-11 sm:h-12 w-auto"
+          viewBox="0 0 220 144"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="NXT Destiny"
+        >
+          <path d="M 44 6 H 63 L 108 76 V 92 H 100 L 59 28 V 92 H 44 Z" fill="#F04B14" />
+          <path d="M 93 6 H 133 A 43 43 0 0 1 133 92 H 116 V 77 H 133 A 28 28 0 0 0 133 21 H 108 V 62 L 93 39 Z" fill="#F04B14" />
+          <text
+            x="110"
+            y="123"
+            text-anchor="middle"
+            font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+            font-weight="800"
+            font-size="20.5"
+            letter-spacing="3.2"
+          >
+            <tspan fill="#F04B14">NXT</tspan><tspan fill="#302923"> DESTINY</tspan>
+          </text>
+          <rect x="74" y="135" width="72" height="2.6" rx="1.3" fill="#F04B14" />
+        </svg>
+      </div>
+      <p class="text-xs font-medium text-nxt-taupeDark">
+        &copy; <span id="footerYear">2026</span> NXT Destiny. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Ensure logo fallbacks activate if local image already failed before script ran
+      [
+        ['headerLogoImg', 'headerLogoFallback'],
+        ['footerLogoImg', 'footerLogoFallback'],
+      ].forEach(([imgId, fallbackId]) => {
+        const imgEl = document.getElementById(imgId);
+        const fallbackEl = document.getElementById(fallbackId);
+        if (imgEl && fallbackEl && imgEl.complete && imgEl.naturalWidth === 0) {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+        }
+      });
+
+      // Set current year in footer
+      const footerYearEl = document.getElementById('footerYear');
+      if (footerYearEl) {
+        footerYearEl.textContent = new Date().getFullYear();
+      }
+
+      // View Elements
+      const welcomeView = document.getElementById('welcomeView');
+      const formView = document.getElementById('formView');
+      const confirmationView = document.getElementById('confirmationView');
+
+      // Headings for accessible focus management
+      const welcomeHeading = document.getElementById('welcomeHeading');
+      const formHeading = document.getElementById('formHeading');
+      const confirmationHeading = document.getElementById('confirmationHeading');
+
+      // Navigation & Header Elements
+      const headerBrandBtn = document.getElementById('headerBrandBtn');
+      const headerApplyBtn = document.getElementById('headerApplyBtn');
+      const headerBackBtn = document.getElementById('headerBackBtn');
+      const welcomeApplyBtn = document.getElementById('welcomeApplyBtn');
+      const backToWelcomeBtn = document.getElementById('backToWelcomeBtn');
+      const confirmBackHomeBtn = document.getElementById('confirmBackHomeBtn');
+
+      // Form Elements
+      const form = document.getElementById('internshipForm');
+      const formErrorBanner = document.getElementById('formErrorBanner');
+      const formErrorBannerText = document.getElementById('formErrorBannerText');
+      const motivationInput = document.getElementById('motivation');
+      const motivationCount = document.getElementById('motivationCount');
+      const roleSelect = document.getElementById('role');
+      const otherRoleContainer = document.getElementById('otherRoleContainer');
+      const otherRoleInput = document.getElementById('otherRole');
+
+      // Resume Upload Elements
+      const resumeInput = document.getElementById('resumeInput');
+      const resumeDropzone = document.getElementById('resumeDropzone');
+      const resumePreview = document.getElementById('resumePreview');
+      const resumeFileName = document.getElementById('resumeFileName');
+      const resumeFileSize = document.getElementById('resumeFileSize');
+      const removeResumeBtn = document.getElementById('removeResumeBtn');
+      const resumeError = document.getElementById('resumeError');
+
+      // Confirmation Summary Elements
+      const confirmName = document.getElementById('confirmName');
+      const confirmEmail = document.getElementById('confirmEmail');
+      const confirmRole = document.getElementById('confirmRole');
+
+      // State for uploaded resume file
+      let selectedResumeFile = null;
+      const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB
+      const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
+
+      // Strict email validation regex
+      const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+      /**
+       * Switch smoothly between Welcome, Form, and Confirmation views
+       * and move keyboard focus to the active view's heading.
+       */
+      function showView(viewName) {
+        if (welcomeView) welcomeView.classList.add('hidden');
+        if (formView) formView.classList.add('hidden');
+        if (confirmationView) confirmationView.classList.add('hidden');
+
+        if (viewName === 'welcome') {
+          if (welcomeView) welcomeView.classList.remove('hidden');
+          if (headerApplyBtn) headerApplyBtn.classList.remove('hidden');
+          if (headerBackBtn) headerBackBtn.classList.add('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (welcomeHeading) welcomeHeading.focus({ preventScroll: true });
+        } else if (viewName === 'form') {
+          if (formView) formView.classList.remove('hidden');
+          if (headerApplyBtn) headerApplyBtn.classList.add('hidden');
+          if (headerBackBtn) headerBackBtn.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (formHeading) formHeading.focus({ preventScroll: true });
+        } else if (viewName === 'confirmation') {
+          if (confirmationView) confirmationView.classList.remove('hidden');
+          if (headerApplyBtn) headerApplyBtn.classList.add('hidden');
+          if (headerBackBtn) headerBackBtn.classList.add('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (confirmationHeading) confirmationHeading.focus({ preventScroll: true });
+        }
+      }
+
+      // Navigation Event Listeners (with null guards)
+      if (headerBrandBtn) {
+        headerBrandBtn.addEventListener('click', () => showView('welcome'));
+      }
+      if (headerApplyBtn) {
+        headerApplyBtn.addEventListener('click', () => showView('form'));
+      }
+      if (headerBackBtn) {
+        headerBackBtn.addEventListener('click', () => showView('welcome'));
+      }
+      if (welcomeApplyBtn) {
+        welcomeApplyBtn.addEventListener('click', () => showView('form'));
+      }
+      if (backToWelcomeBtn) {
+        backToWelcomeBtn.addEventListener('click', () => showView('welcome'));
+      }
+      if (confirmBackHomeBtn) {
+        confirmBackHomeBtn.addEventListener('click', () => {
+          resetFormState();
+          showView('welcome');
+        });
+      }
+
+      // Live character counter for Motivation textarea
+      motivationInput.addEventListener('input', () => {
+        motivationCount.textContent = `${motivationInput.value.length} / 1000 characters`;
+      });
+
+      // Toggle required custom role input when "Other" is selected
+      roleSelect.addEventListener('change', () => {
+        if (roleSelect.value === 'Other') {
+          otherRoleContainer.classList.remove('hidden');
+          otherRoleInput.setAttribute('required', 'true');
+          otherRoleInput.setAttribute('aria-required', 'true');
+        } else {
+          otherRoleContainer.classList.add('hidden');
+          otherRoleInput.removeAttribute('required');
+          otherRoleInput.removeAttribute('aria-required');
+          otherRoleInput.value = '';
+          const otherRoleErr = document.getElementById('otherRoleError');
+          if (otherRoleErr) setFieldError(otherRoleInput, otherRoleErr, '');
+        }
+      });
+
+      /**
+       * Helper to set or clear inline field error state
+       */
+      function setFieldError(inputEl, errorEl, message) {
+        if (message) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+      }
+
+      /**
+       * Validate an individual form field by ID
+       */
+      function validateField(id) {
+        const el = document.getElementById(id);
+        const errEl = document.getElementById(id + 'Error');
+        if (!el || !errEl) return true;
+
+        const val = el.value.trim();
+
+        if (id === 'otherRole') {
+          if (roleSelect.value === 'Other' && !val) {
+            setFieldError(el, errEl, 'Please specify your preferred internship role.');
+            return false;
+          }
+          setFieldError(el, errEl, '');
+          return true;
+        }
+
+        if (id === 'portfolioUrl') {
+          if (val) {
+            try {
+              const parsed = new URL(val);
+              if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+                throw new Error('Invalid protocol');
+              }
+            } catch {
+              setFieldError(el, errEl, 'Please enter a valid URL starting with https:// or http://.');
+              return false;
+            }
+          }
+          setFieldError(el, errEl, '');
+          return true;
+        }
+
+        if (el.hasAttribute('required') && !val) {
+          const messages = {
+            fullName: 'Please enter your full name.',
+            email: 'Please enter your email address.',
+            phone: 'Please enter your phone number.',
+            cityCountry: 'Please enter your city and country.',
+            educationLevel: 'Please select your current education level.',
+            institution: 'Please enter your school, college, or university.',
+            fieldOfStudy: 'Please enter your field of study.',
+            graduationDate: 'Please select your expected graduation date.',
+            role: 'Please select an internship area or role of interest.',
+            skills: 'Please list your relevant skills.',
+            experience: 'Please share your previous experience or projects.',
+            availability: 'Please share when you are available to start.',
+            duration: 'Please select your preferred internship duration.',
+            motivation: 'Please tell us why you want to intern at NXT Destiny.',
+          };
+          setFieldError(el, errEl, messages[id] || 'This field is required.');
+          return false;
+        }
+
+        if (id === 'email' && !EMAIL_REGEX.test(val)) {
+          setFieldError(el, errEl, 'Please enter a valid email address (e.g., name@example.com).');
+          return false;
+        }
+
+        if (id === 'phone') {
+          const digits = val.replace(/\D/g, '');
+          if (digits.length < 7) {
+            setFieldError(el, errEl, 'Please enter a valid phone number.');
+            return false;
+          }
+        }
+
+        setFieldError(el, errEl, '');
+        return true;
+      }
+
+      /**
+       * Format byte size into readable KB/MB string
+       */
+      function formatFileSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      /**
+       * Validate and store an uploaded resume file
+       */
+      function handleResumeFile(file) {
+        const fileNameLower = file.name.toLowerCase();
+        const hasValidExt = ALLOWED_EXTENSIONS.some((ext) => fileNameLower.endsWith(ext));
+
+        if (!hasValidExt) {
+          selectedResumeFile = null;
+          resumeInput.value = '';
+          resumePreview.classList.add('hidden');
+          resumeDropzone.setAttribute('aria-invalid', 'true');
+          resumeDropzone.classList.add('border-nxt-orange');
+          resumeError.textContent = 'Unsupported file format. Please upload a PDF, DOC, or DOCX file.';
+          resumeError.classList.remove('hidden');
+          return;
+        }
+
+        if (file.size > MAX_FILE_SIZE_BYTES) {
+          selectedResumeFile = null;
+          resumeInput.value = '';
+          resumePreview.classList.add('hidden');
+          resumeDropzone.setAttribute('aria-invalid', 'true');
+          resumeDropzone.classList.add('border-nxt-orange');
+          resumeError.textContent = 'File is too large. Please upload a resume up to 4 MB.';
+          resumeError.classList.remove('hidden');
+          return;
+        }
+
+        selectedResumeFile = file;
+        resumeFileName.textContent = file.name;
+        resumeFileSize.textContent = formatFileSize(file.size);
+        resumePreview.classList.remove('hidden');
+        resumeDropzone.removeAttribute('aria-invalid');
+        resumeDropzone.classList.remove('border-nxt-orange');
+        resumeError.textContent = '';
+        resumeError.classList.add('hidden');
+      }
+
+      /**
+       * Validate that a resume file has been attached
+       */
+      function validateResume() {
+        if (!selectedResumeFile) {
+          resumeDropzone.setAttribute('aria-invalid', 'true');
+          resumeDropzone.classList.add('border-nxt-orange');
+          resumeError.textContent = 'Please upload your resume (PDF, DOC, or DOCX, up to 4 MB).';
+          resumeError.classList.remove('hidden');
+          return false;
+        }
+        resumeDropzone.removeAttribute('aria-invalid');
+        resumeDropzone.classList.remove('border-nxt-orange');
+        resumeError.textContent = '';
+        resumeError.classList.add('hidden');
+        return true;
+      }
+
+      // Click & keyboard triggers for resume dropzone
+      resumeDropzone.addEventListener('click', () => resumeInput.click());
+      resumeDropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          resumeInput.click();
+        }
+      });
+
+      resumeInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleResumeFile(e.target.files[0]);
+        }
+      });
+
+      // Drag and drop events
+      ['dragenter', 'dragover'].forEach((eventName) => {
+        resumeDropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          resumeDropzone.classList.add('dropzone-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((eventName) => {
+        resumeDropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          resumeDropzone.classList.remove('dropzone-active');
+        });
+      });
+
+      resumeDropzone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files[0]) {
+          handleResumeFile(dt.files[0]);
+        }
+      });
+
+      // Remove uploaded resume
+      removeResumeBtn.addEventListener('click', () => {
+        selectedResumeFile = null;
+        resumeInput.value = '';
+        resumePreview.classList.add('hidden');
+        resumeDropzone.focus();
+      });
+
+      // Attach inline validation on blur/change for all validated fields
+      const validatedFieldIds = [
+        'fullName',
+        'email',
+        'phone',
+        'cityCountry',
+        'educationLevel',
+        'institution',
+        'fieldOfStudy',
+        'graduationDate',
+        'role',
+        'otherRole',
+        'skills',
+        'experience',
+        'portfolioUrl',
+        'availability',
+        'duration',
+        'motivation',
+      ];
+
+      validatedFieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const eventType = el.tagName === 'SELECT' ? 'change' : 'blur';
+        el.addEventListener(eventType, () => validateField(id));
+        el.addEventListener('input', () => {
+          if (el.getAttribute('aria-invalid') === 'true') {
+            validateField(id);
+          }
+        });
+      });
+
+      /**
+       * Reset form cleanly when returning to welcome from confirmation
+       */
+      function resetFormState() {
+        form.reset();
+        selectedResumeFile = null;
+        resumePreview.classList.add('hidden');
+        otherRoleContainer.classList.add('hidden');
+        otherRoleInput.removeAttribute('required');
+        otherRoleInput.removeAttribute('aria-required');
+        motivationCount.textContent = '0 / 1000 characters';
+        formErrorBanner.classList.add('hidden');
+        validatedFieldIds.forEach((id) => {
+          const el = document.getElementById(id);
+          const errEl = document.getElementById(id + 'Error');
+          if (el && errEl) setFieldError(el, errEl, '');
+        });
+        resumeDropzone.removeAttribute('aria-invalid');
+        resumeDropzone.classList.remove('border-nxt-orange');
+        resumeError.classList.add('hidden');
+      }
+
+      // Form Submission Handler
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        let firstInvalidEl = null;
+        let errorCount = 0;
+
+        validatedFieldIds.forEach((id) => {
+          const isValid = validateField(id);
+          if (!isValid) {
+            errorCount++;
+            if (!firstInvalidEl) {
+              firstInvalidEl = document.getElementById(id);
+            }
+          }
+        });
+
+        const isResumeValid = validateResume();
+        if (!isResumeValid) {
+          errorCount++;
+          if (!firstInvalidEl) {
+            firstInvalidEl = resumeDropzone;
+          }
+        }
+
+        if (errorCount > 0) {
+          formErrorBannerText.textContent =
+            errorCount === 1
+              ? 'There is 1 field that needs your attention before submitting.'
+              : `There are ${errorCount} fields that need your attention before submitting.`;
+          formErrorBanner.classList.remove('hidden');
+
+          if (firstInvalidEl) {
+            firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => firstInvalidEl.focus({ preventScroll: true }), 250);
+          }
+          return;
+        }
+
+        // All validations passed. Send the application and resume to the backend.
+        formErrorBanner.classList.add('hidden');
+
+        const submitButton = document.getElementById('submitApplicationBtn');
+        const submitLabel = submitButton.querySelector('span');
+        const originalLabel = submitLabel.textContent;
+        submitButton.disabled = true;
+        submitLabel.textContent = 'Sending application…';
+
+        try {
+          const response = await fetch('/api/applications', {
+            method: 'POST',
+            body: new FormData(form),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(result.error || 'We could not send your application. Please try again.');
+          }
+        } catch (error) {
+          formErrorBannerText.textContent = error.message || 'We could not send your application. Please try again.';
+          formErrorBanner.classList.remove('hidden');
+          formErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        } finally {
+          submitButton.disabled = false;
+          submitLabel.textContent = originalLabel;
+        }
+
+        // Populate confirmation summary
+        const selectedRoleValue = roleSelect.value === 'Other' && otherRoleInput.value.trim()
+          ? `Other (${otherRoleInput.value.trim()})`
+          : roleSelect.value;
+        confirmName.textContent = document.getElementById('fullName').value.trim();
+        confirmEmail.textContent = document.getElementById('email').value.trim();
+        confirmRole.textContent = selectedRoleValue;
+
+        // Transition to Confirmation View
+        showView('confirmation');
+      });
+    })();
+  </script>
+</body>
+</html>
